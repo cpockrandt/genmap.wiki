@@ -10,7 +10,7 @@ In terms of space consumption Skew7 uses large amounts of secondary memory in yo
 
 #### Which alphabets are allowed?
 
-GenMap can only handle nucleotide sequences (A, C, G, T, N). If you load files including other letters (such as IUPAC notation for ambiguous bases), GenMap will print a warning and convert all other characters to N.
+GenMap can only handle nucleotide sequences (A, C, G, T/U, N). If you load files including other letters (such as IUPAC notation for ambiguous bases), GenMap will print a warning and convert all other characters to N.
 
 #### How to load raw files (.map, .freq8, .freq16) in C++?
 
