@@ -4,7 +4,7 @@ This wiki is under construction and will be updated frequently. Some of the answ
 
 At first: Both algorithms will build the exact same indexing. GenMap offers two algorithms for suffix array construction (needed for building the FM index) with different resource requirements and running times.
 
-In terms of running time Skew7 (`-A skew`) performs much betterfor repetitive data, but most of the algorithm is not parallelized. Radixsort (`-A radix`) however is fully parallelized but is not recommended for repetitive data.
+In terms of running time Skew7 (`-A skew`) performs much better on repetitive data, but most of the algorithm is not parallelized. Radixsort (`-A radix`) however is fully parallelized but is not recommended for repetitive data.
 
 In terms of space consumption Skew7 uses large amounts of secondary memory in your TMP directory, Radixsort uses large amounts of main memory.
 
