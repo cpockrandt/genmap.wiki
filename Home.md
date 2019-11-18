@@ -2,7 +2,7 @@ This wiki is under construction and will be updated. Some of the answers might n
 
 #### Which algorithm to choose for indexing?
 
-At first: Both algorithms will build the exact same index. GenMap offers two algorithms for suffix array construction (needed for building the FM index) with different resource requirements and running times.
+First of all: Both algorithms will build the exact same index. GenMap offers two algorithms for suffix array construction (needed for building the FM index) with different resource requirements and running times.
 
 In terms of running time Skew7 (`-A skew`) performs much better on repetitive data, but most of the algorithm is not parallelized. Radixsort (`-A radix`) however is fully parallelized but is not recommended for repetitive data.
 
@@ -58,3 +58,11 @@ int main(int argc, char ** argv)
     return 0;
 }
 ```
+
+#### How to compute the mappability on multiple fasta files or genomes?
+
+GenMap can compute the mappability of more than one genome or fasta file. The index can be constructed on multiple files by passing the directory (`genmap index -FD /path/to/directory/with/fasta/files -I /multi/fasta/index/output`). It will index all fa/fasta/fastq files in the directory, but it will not traverse the directory recursively, i.e., fasta files in sub-directories will not be considered.
+
+The mappability is computed just like on a single fasta file by passing the index (`genmap map -I /multi/fasta/index/output ...`). It will count for each k-mer in every fasta file how often it occurs in all indexed fasta files. Mappability files are written to the output directory for each indexed fasta file separately.
+
+There is an additional feature to only count an occurrence of a k-mer only once per fasta file. By passing `--exclude-pseudo` the mappability algorithm will only count the number of indexed fasta files / genomes that contain the k-mer at least once, i.e., if a k-mer occurs (with errors) multiple times in a single fasta file, it is only counted once.
