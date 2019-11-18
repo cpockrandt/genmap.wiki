@@ -41,14 +41,14 @@ void load(std::vector<value_t> & vec, std::string && path)
 
 int main(int argc, char ** argv)
 {
-    // load mappability vector
+    // Example: load the mappability vector
     std::vector<float> mappability;
     load(mappability, "c.map");
     // print mappability vector
     std::copy(mappability.begin(), mappability.end(), std::ostream_iterator<float>(std::cout, " "));
     std::cout << '\n';
 
-    // load frequency vector (for freq16 please use uint16_t)
+    // Example: load the frequency vector (for freq16 files please use uint16_t)
     std::vector<uint8_t> frequency;
     load(frequency, "c.freq8");
     // print frequency vector
