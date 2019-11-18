@@ -1,4 +1,4 @@
-This wiki is under construction and will be updated frequently. Some of the answers might not be complete yet.
+This wiki is under construction and will be updated. Some of the answers might not be complete yet.
 
 #### Which algorithm to choose for indexing?
 
