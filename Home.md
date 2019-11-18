@@ -2,17 +2,19 @@ This wiki is under construction and will be updated. Some of the answers might n
 
 #### Which algorithm to choose for indexing?
 
-At first: Both algorithms will build the exact same indexing. GenMap offers two algorithms for suffix array construction (needed for building the FM index) with different resource requirements and running times.
+At first: Both algorithms will build the exact same index. GenMap offers two algorithms for suffix array construction (needed for building the FM index) with different resource requirements and running times.
 
 In terms of running time Skew7 (`-A skew`) performs much better on repetitive data, but most of the algorithm is not parallelized. Radixsort (`-A radix`) however is fully parallelized but is not recommended for repetitive data.
 
-In terms of space consumption Skew7 uses large amounts of secondary memory in your TMP directory, Radixsort uses large amounts of main memory.
+In terms of space consumption Skew7 uses large amounts of secondary memory in your TMP directory, Radixsort uses large amounts of main memory. As long as you have enough secondary memory (approx. 20 times the size of the input fasta), we recommend using Skew.
 
 #### Which alphabets are allowed?
 
-GenMap can only handle nucleotide sequences (A, C, G, T/U, N). If you load files including other letters (such as IUPAC notation for ambiguous bases), GenMap will print a warning and convert all other characters to N.
+GenMap can only handle nucleotide sequences (A, C, G, T/U, N). If you load files including other letters (such as IUPAC notation for ambiguous bases), GenMap will print a warning and convert them to N.
 
 #### How to load raw files (.map, .freq8, .freq16) in C++?
+
+If you want to load the raw output with the frequency or mappability vector into your program, you can use the following snippet:
 
 ```cpp
 #include <vector>
