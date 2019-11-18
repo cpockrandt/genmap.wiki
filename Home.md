@@ -1,4 +1,4 @@
-This wiki is under construction and will be updated. Some of the answers might not be complete yet.
+If any of your questions are not answered here, feel free to send an e-mail to `christopher.pockrandt [ÄT] fu-berlin.de`.
 
 #### Which algorithm to choose for indexing?
 
