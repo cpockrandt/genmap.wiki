@@ -8,7 +8,7 @@ In terms of running time Skew7 (`-A skew`) performs much better on repetitive da
 
 In terms of space consumption Skew7 uses large amounts of secondary memory in your TMP directory, Radixsort uses large amounts of main memory. As long as you have enough secondary memory (approx. 20 times the size of the input fasta), we recommend using Skew.
 
-#### Which alphabets are allowed?
+#### Which alphabets are supported?
 
 GenMap can only handle nucleotide sequences (A, C, G, T/U, N). If you load files including other letters (such as IUPAC notation for ambiguous bases), GenMap will print a warning and convert them to N.
 
@@ -66,3 +66,24 @@ GenMap can compute the mappability of more than one genome or fasta file. The in
 The mappability is computed just like on a single fasta file by passing the index (`genmap map -I /multi/fasta/index/output ...`). It will count for each k-mer in every fasta file how often it occurs in all indexed fasta files. Mappability files are written to the output directory for each indexed fasta file separately.
 
 There is an additional feature to only count an occurrence of a k-mer only once per fasta file. By passing `--exclude-pseudo` the mappability algorithm will only count the number of indexed fasta files / genomes that contain the k-mer at least once, i.e., if a k-mer occurs (with errors) multiple times in a single fasta file, it is only counted once.
+
+#### CSV format for detailed mappability information
+
+Running GenMap with `--csv` will output a csv file for every fasta file that was indexed.
+It gives detailed information where every k-mer maps to with up to e errors.
+
+Consider a single fasta file with one sequence. We take the example from the README file.
+
+![Example mappability](https://github.com/cpockrandt/genmap/raw/master/.github/example.png)
+
+The csv file will list the occurrences for all k-mers, one k-mer per line. k-mer positions are represented as tuples. The first value refers to the sequence number, the second one to the position within the corresponding sequence. All indices are 0-based.
+
+The second line in the csv file (for the k-mer at the second position), would look like this:
+
+    0,1;0,1|0,6|0,11
+
+The first column `0,1` indicates the k-mer resp. its position in the next, the second column `0,1|0,6|0,11` lists all its occurrences.
+
+Sequences are numbered in the way they occur in the fasta file.
+
+If the flag for the reverse complement is set, the csv file will have a third column, such that occurrences of both strands are separated. Assuming the fasta file contains sequences 5′-to-3′, the 2nd column will contain the occurrences on the plus strand (5′-to-3′) and the 3rd column will contain the occurrences on the minus strand (3′-to-5′). The position for k-mer occurrences on the negative strand refers to the beginning of the k-mer from the 5'-end.
