@@ -76,14 +76,14 @@ Consider a single fasta file with one sequence. We take the example from the REA
 
 ![Example mappability](https://github.com/cpockrandt/genmap/raw/master/.github/example.png)
 
-The csv file will list the occurrences for all k-mers, one k-mer per line. k-mer positions are represented as tuples. The first value refers to the sequence number, the second one to the position within the corresponding sequence. All indices are 0-based.
+The csv file will list the occurrences for all k-mers, one k-mer per line. Positions are represented as tuples. The first value refers to the sequence number (since this example only has one sequence, it will be 0), the second one to the position within the corresponding sequence. All indices are 0-based.
 
-The second line in the csv file (for the k-mer at the second position), would look like this:
+The second line in the csv file (for position 1 with the 4-mer `TCTA`), would look like this:
 
     0,1;0,1|0,6|0,11
 
-The first column `0,1` indicates the k-mer resp. its position in the next, the second column `0,1|0,6|0,11` lists all its occurrences.
+The first column `0,1` indicates that this line lists the approximate occurrences of the k-mer from the first (0th) sequence at position 1. The second column `0,1|0,6|0,11` lists all of its approximate occurrences.
 
 Sequences are numbered in the way they occur in the fasta file.
 
-If the flag for the reverse complement is set, the csv file will have a third column, such that occurrences of both strands are separated. Assuming the fasta file contains sequences 5′-to-3′, the 2nd column will contain the occurrences on the plus strand (5′-to-3′) and the 3rd column will contain the occurrences on the minus strand (3′-to-5′). The position for k-mer occurrences on the negative strand refers to the beginning of the k-mer from the 5'-end.
+If the flag for the reverse complement is set, the csv file will have a third column, such that occurrences of both strands are separated. Assuming the fasta file contains sequences in 5′-to-3′ direction, the 2nd column will contain the occurrences on the plus strand (5′-to-3′) and the 3rd column will contain the occurrences on the minus strand (3′-to-5′). The position for k-mer occurrences on the negative strand refers to the beginning of the k-mer beginning from the 5'-end.
