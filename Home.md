@@ -82,8 +82,10 @@ The second line in the csv file (for position 1 with the 4-mer `TCTA`), would lo
 
     0,1;0,1|0,6|0,11
 
-The first column `0,1` indicates that this line lists the approximate occurrences of the k-mer from the first (0th) sequence at position 1. The second column `0,1|0,6|0,11` lists all of its approximate occurrences.
+The first column `0,1` indicates that this line lists the approximate occurrences of the k-mer from the first (0th) sequence at position 1. The second column `0,1|0,6|0,11` lists all of its approximate occurrences separated by vertical bars `|`, i.e., positions 1, 6 and 11 in the first sequence.
 
 Sequences are numbered in the way they occur in the fasta file.
 
 If the flag for the reverse complement is set, the csv file will have a third column, such that occurrences of both strands are separated. Assuming the fasta file contains sequences in 5′-to-3′ direction, the 2nd column will contain the occurrences on the plus strand (5′-to-3′) and the 3rd column will contain the occurrences on the minus strand (3′-to-5′). The position for k-mer occurrences on the negative strand refers to the beginning of the k-mer beginning from the 5'-end.
+
+    0,1;0,1|0,6|0,11;0,3|0,13
