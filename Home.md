@@ -1,12 +1,16 @@
-If any of your questions are not answered here, feel free to send an e-mail to `christopher.pockrandt [ÄT] fu-berlin.de`.
+If any of your questions are not answered here, feel free to send an e-mail to `pockrandt [ÄT] jhu.edu`.
 
 #### Which algorithm to choose for indexing?
 
-First of all: Both algorithms will build the exact same index. GenMap offers two algorithms for suffix array construction (needed for building the FM index) with different resource requirements and running times.
+GenMap offers two algorithms for suffix array construction (needed for building the FM index) with different resource requirements and running times:
 
-In terms of running time Skew7 (`-A skew`) performs much better on repetitive data, but most of the algorithm is not parallelized. Radixsort (`-A radix`) however is fully parallelized but is not recommended for repetitive data.
+For fasta file(s) with `n` bases, libdivsufsort (`-A divsufsort`) needs about `6n` byes of main memory (RAM) and no secondary memory (disk space). For larger files with `n > 2GB`, it needs `10n` byes of main memory. Skew7 needs less main memory, but at least `20-25n` of secondary memory. In terms of running time, libdivsufsort is significantly faster.
 
-In terms of space consumption Skew7 uses large amounts of secondary memory in your TMP directory, Radixsort uses large amounts of main memory. As long as you have enough secondary memory (approx. 20 times the size of the input fasta), we recommend using Skew.
+Indexing the human genome takes about half an hour with libdivsufsort and over 2 hours with Skew7. The main memory peak for libdivsufsort is 31 GB, for Skew7 it is only 8 GB.
+
+I am working on significantly reducing the main memory requirements for libdivsufsort in the next release of GenMap. 
+
+If you build the index with both algorithms on the same data, the indices won't be identical. This is because both algorithms use a different order of suffices with respect to the sentinels, but the mappability output of GenMap will always be identical for both indices.
 
 #### Which alphabets are supported?
 
