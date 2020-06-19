@@ -4,11 +4,11 @@ If any of your questions are not answered here, feel free to send an e-mail to `
 
 GenMap offers two algorithms for suffix array construction (needed for building the FM index) with different resource requirements and running times:
 
-For fasta file(s) with `n` bases, libdivsufsort (`-A divsufsort`) needs about `6n` byes of main memory (RAM) and no secondary memory (disk space). For larger files with `n > 2GB`, it needs `10n` byes of main memory. Skew7 needs less main memory, but at least `20-25n` of secondary memory. In terms of running time, libdivsufsort is significantly faster.
+For fasta file(s) with `n < 2 GB` libdivsufsort (`-A divsufsort`) needs about `6n` bytes of main memory (RAM). For larger files with `n > 2 GB` it needs `10n` bytes of main memory. Skew7 needs less main memory, but at least `20-25n` of secondary memory. In terms of running time, libdivsufsort is significantly faster. Space consumption can vary depending on the number of sequences and the length of the individual sequences.
 
-Indexing the human genome takes about half an hour with libdivsufsort and over 2 hours with Skew7. The main memory peak for libdivsufsort is 31 GB, for Skew7 it is only 8 GB.
+Example: Indexing the human genome takes about half an hour with libdivsufsort and over 2 hours with Skew7. The main memory peak for libdivsufsort is 31 GB, for Skew7 it is only 8 GB.
 
-I am working on significantly reducing the main memory requirements for libdivsufsort in the next release of GenMap. 
+If you want to reduce the main memory consumption of libdivsufsort, you can try to incresae the parameter `-S 10` (up to 64). This will also make the entire index smaller and increase the running time of the mappability computation. I am currently working on significantly reducing the main memory requirements for libdivsufsort in the next release of GenMap. 
 
 If you build the index with both algorithms on the same data, the indices won't be identical. This is because both algorithms use a different order of suffices with respect to the sentinels, but the mappability output of GenMap will always be identical for both indices.
 
