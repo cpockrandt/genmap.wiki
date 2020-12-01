@@ -90,6 +90,8 @@ The first column `0,1` indicates that this line lists the approximate occurrence
 
 Sequences are numbered in the way they occur in the fasta file.
 
-If the flag for the reverse complement is set, the csv file will have a third column, such that occurrences of both strands are separated. Assuming the fasta file contains sequences in 5′-to-3′ direction, the 2nd column will contain the occurrences on the plus strand (5′-to-3′) and the 3rd column will contain the occurrences on the minus strand (3′-to-5′). The position for k-mer occurrences on the negative strand refers to the beginning of the k-mer beginning from the 5'-end. The csv line above would look as follows with matches on the minus strand at positions 3 and 13 (`T[0..3] = ATCT` and `T[10..13] = ATCT`):
+If the flag for the reverse complement is set, the csv file will have a third column, such that occurrences of both strands are separated. Assuming the fasta file contains sequences in 5′-to-3′ direction, the 2nd column will contain the occurrences on the plus strand (5′-to-3′) and the 3rd column will contain the occurrences on the minus strand (3′-to-5′). The position for k-mer occurrences on the negative strand refers to the beginning of the k-mer counting from the 5'-end. In other words, it refers to the location of the reverse complement of the k-mer in the original sequence, i.e., the matching k-mer `0,3` on the reverse strand is `reverse_complement(T[3..6])`.
 
-    0,1;0,1|0,6|0,11;0,3|0,13
+The csv line above would look as follows with a match on the minus strand at position 3 (`rev_compl(T[3..6]) = rev_compl(TAGG) = CCTA`):
+
+    0,1;0,1|0,6|0,11;0,3
